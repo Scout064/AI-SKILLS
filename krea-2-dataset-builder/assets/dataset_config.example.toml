@@ -1,0 +1,22 @@
+# Example Musubi Tuner dataset_config.toml for Krea 2 LoRA training
+#
+# Resolution guide:
+#   Character LoRA: [768, 768] (or [704, 704]) - balanced likeness & flexibility
+#   Style LoRA:     [1024, 1024] - native target resolution
+#   Low-VRAM draft: [512, 512] - 12 to 16 GB VRAM budget
+#
+# Keep bucket_no_upscale = true so low-resolution sources are never upscaled.
+
+[general]
+resolution = [768, 768]
+caption_extension = ".txt"
+batch_size = 1
+enable_bucket = true
+bucket_no_upscale = true
+
+[[datasets]]
+image_directory = "./project/images"
+cache_directory = "./project/cache_768"
+num_repeats = 1
+# Recommended conservative starting value (verify behavior with your Musubi version):
+caption_dropout_rate = 0.05
